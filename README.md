@@ -2,14 +2,27 @@
 
 The public website for **GameNightly**: the homepage, Privacy Policy, Terms of Service and logo. Google needs these to verify the OAuth consent screen for the bot's Google Calendar access (see [ryanhockstad/gamenight](https://github.com/ryanhockstad/gamenight) issues #2–#6).
 
-Live: https://ryanhockstad.github.io/gamenightly-site/
+Live: https://jogugameapp.com (GitHub Pages with a custom domain; the old `ryanhockstad.github.io/gamenightly-site/` address redirects here)
 
 | Page | URL |
 |---|---|
-| Homepage | https://ryanhockstad.github.io/gamenightly-site/ |
-| Privacy Policy | https://ryanhockstad.github.io/gamenightly-site/privacy.html |
-| Terms of Service | https://ryanhockstad.github.io/gamenightly-site/terms.html |
+| Homepage | https://jogugameapp.com/ |
+| Privacy Policy | https://jogugameapp.com/privacy.html |
+| Terms of Service | https://jogugameapp.com/terms.html |
 | Logo for the consent screen (120×120 PNG) | `assets/logo-120.png` |
+
+## Custom domain
+
+`CNAME` holds the domain; GitHub Pages reads it. DNS is in Cloudflare (`jogugameapp.com` zone), all **DNS only** (grey cloud) so GitHub can issue and renew the HTTPS certificate:
+
+| Type | Name | Value |
+|---|---|---|
+| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (four records) |
+| AAAA | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` (four records) |
+| CNAME | `www` | `ryanhockstad.github.io` (GitHub redirects `www` to the apex) |
+| TXT | `_github-pages-challenge-ryanhockstad` | The code from GitHub → Settings → Pages → Verified domains (stops anyone else's repo from claiming the domain) |
+
+`gamenight.jogugameapp.com` is separate: it's the bot's Google sign-in, served through a Cloudflare Tunnel (see ryanhockstad/gamenight).
 
 ## Files
 
