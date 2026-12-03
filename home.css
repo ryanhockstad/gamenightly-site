@@ -32,7 +32,7 @@
   display: inline-flex; align-items: center; gap: 10px;
   padding: 6px 6px 6px 18px; border-radius: 999px;
   background: var(--orange); color: var(--ink);
-  text-decoration: none; text-transform: uppercase; font-size: 12px; letter-spacing: 0.02em;
+  text-decoration: none; text-transform: uppercase; font-size: 12px; letter-spacing: 0.02em; white-space: nowrap;
   transition: background 0.2s;
 }
 .cta:hover { background: var(--yellow); color: var(--ink); }
@@ -305,7 +305,8 @@
   .phone { width: 260px; height: 530px; }
   .phone-stage { margin-top: 20px; }
 }
-@media (max-width: 380px) {
+/* Arrow-only button where the full "Plan a game night" no longer fits beside "JOGU: Joy of Grouping Up" */
+@media (max-width: 400px) {
   .cta { font-size: 0; gap: 0; padding: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {

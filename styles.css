@@ -45,6 +45,9 @@ a:hover { color: var(--orange); }
 .brand img { width: 36px; height: 36px; }
 .brand span, h1, h2 { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; }
 .brand span { font-size: 20px; }
+/* "Joy of Grouping Up" after the JOGU wordmark: a little smaller, in normal case even where the brand is uppercase */
+.brand-tagline { font-size: 0.7em; text-transform: none; letter-spacing: 0; white-space: nowrap; }
+@media (max-width: 520px) { .brand-tagline { display: block; line-height: 1.15; } }  /* on phones it goes under JOGU: so the header fits */
 nav { display: flex; gap: 18px; }
 nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
 nav a:hover, nav a[aria-current="page"] { color: var(--text); }
