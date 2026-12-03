@@ -37,7 +37,7 @@
     <p><strong>From Google</strong>, only if you choose to link your Google account:</p>
     <ul>
       <li>Your Google account email address.</li>
-      <li>The time zone of your primary Google Calendar.</li>
+      <li>If you linked before December 2026, the time zone of your primary Google Calendar. We no longer collect this.</li>
       <li>OAuth access and refresh tokens, so we can check your availability when you're invited to or join a game night.</li>
       <li>Free/busy information for your primary calendar. We read it when we're looking for times, use it right away to rank them, and don't store it. We never see the titles, descriptions, locations or attendees of your events.</li>
     </ul>
@@ -51,7 +51,7 @@
     <h2>How we use it</h2>
     <ul>
       <li>To find times when the players in a game night are free and rank them.</li>
-      <li>When an organizer confirms a time, to create that event on the organizer's primary Google Calendar and add the players who linked Google as guests. Google then sends them the invitation.</li>
+      <li>When an organizer confirms a time, to email each player who joined a calendar invite for it, at the email address of their linked Google account. Opening or accepting the invite adds the game night to your own calendar. We never create, change or delete events on your calendar.</li>
       <li>To show times in each person's time zone.</li>
       <li>To run, secure and fix the service.</li>
       <li>To create aggregated, de-identified insights about how people play, as described below.</li>
@@ -63,17 +63,16 @@
     </div>
     <p>Specifically:</p>
     <ul>
-      <li>We use Google Calendar data only to provide the scheduling features described above.</li>
+      <li>We use Google user data only to provide the scheduling features described above.</li>
       <li>We don't sell Google user data, use it for advertising, or use it to train AI or machine-learning models.</li>
-      <li>We don't transfer it to anyone else, except as needed to provide the service, to comply with the law, or as part of a merger or acquisition with notice to you.</li>
+      <li>We don't transfer it to anyone else, except as needed to provide the service (for example, our email provider delivers calendar invites to your email address), to comply with the law, or as part of a merger or acquisition with notice to you.</li>
       <li>No one reads your Google data, except with your permission, for security reasons, or when the law requires it.</li>
     </ul>
     <p>Google user data is never used in our aggregated insights, even in aggregated or de-identified form.</p>
-    <p>The permissions we request:</p>
+    <p>The permissions we request (neither lets us see event details or change your calendar):</p>
     <ul>
       <li><code>calendar.events.freebusy</code>: lets us see when you're busy, so we can suggest free times.</li>
-      <li><code>calendar.events</code>: lets us create the confirmed game night event on the organizer's calendar and read your calendar's time zone.</li>
-      <li><code>userinfo.email</code>: lets us see your email address, to identify your linked account and invite you to events.</li>
+      <li><code>userinfo.email</code>: lets us see your email address, to identify your linked account and email you calendar invites for game nights you join.</li>
     </ul>
 
     <h2 id="insights">Aggregated insights</h2>
@@ -103,7 +102,7 @@
 
     <h2 id="choices">Your choices</h2>
     <ul>
-      <li><strong>Revoke Google access</strong> at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. After that we can't read your calendar or create events on it.</li>
+      <li><strong>Revoke Google access</strong> at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. After that we can't see when you're busy.</li>
       <li><strong>Delete your data</strong>: email us from the address you linked, or tell us your Discord username, and we'll delete your stored data within 30 days.</li>
       <li>You can use JOGU without linking Google by marking your availability by hand.</li>
       <li><strong>Leave your data out of aggregated insights</strong> at any time by emailing us. This applies going forward. Insights already created can't include you individually, because they are de-identified.</li>
@@ -122,7 +121,7 @@
     <ul>
       <li><strong>Other players in your game night</strong> see your name, whether you're free at the suggested times, and the confirmed time. They don't see your calendar.</li>
       <li><strong>Google and Discord</strong>, which handle the parts of the service that run on their platforms under their own privacy policies.</li>
-      <li><strong>Hosting providers</strong> that run our infrastructure for us.</li>
+      <li><strong>Hosting and email providers</strong> that run our infrastructure for us, including Cloudflare, which delivers our calendar invite emails.</li>
       <li><strong>Business partners</strong>, who may receive aggregated, de-identified insights, never information that identifies you.</li>
       <li><strong>A buyer or successor</strong>, if JOGU is part of a merger, acquisition or sale of assets. We'll tell you first, and this policy will still apply to your data.</li>
       <li><strong>Authorities</strong>, when the law requires it.</li>
