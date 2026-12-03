@@ -1,6 +1,6 @@
 # gamenightly-site
 
-The public website for **GameNightly**: the homepage, Privacy Policy, Terms of Service and logo. Google needs these to verify the OAuth consent screen for the bot's Google Calendar access (see [ryanhockstad/gamenight](https://github.com/ryanhockstad/gamenight) issues #2–#6).
+The public website for **JOGU** (Joy Of Grouping Up), formerly GameNightly: the homepage, Privacy Policy, Terms of Service and logo. Google needs these to verify the OAuth consent screen for the bot's Google Calendar access (see [ryanhockstad/gamenight](https://github.com/ryanhockstad/gamenight) issues #2–#6).
 
 Live: https://jogugameapp.com (GitHub Pages with a custom domain; the old `ryanhockstad.github.io/gamenightly-site/` address redirects here)
 
@@ -64,5 +64,5 @@ done
 
 ## Open TODOs
 
-- Google usually wants the homepage on a domain you own and verify in Search Console. Plan to buy one (e.g. `gamenightly.app`) and point Pages at it before submitting for verification.
+- Google usually wants the homepage on a domain you own and verify in Search Console. The site is on `jogugameapp.com` (see *Custom domain*); verify that domain in Search Console before submitting for verification.
 - These policies were drafted from the code as of 2026-10-06. They aren't legal advice; have them reviewed before launch.
