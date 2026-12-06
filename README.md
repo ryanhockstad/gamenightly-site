@@ -1,6 +1,6 @@
 # gamenightly-site
 
-The public website for **Jogu** (pronounced JOE-goo), formerly GameNightly: the homepage, Privacy Policy, Terms of Service and logo. The repo, Pages URL and app URL still use the old name for now.
+The public website for **jogu app** (the character and wordmark are Jogu, pronounced JOE-goo), formerly GameNightly: the homepage, Privacy Policy, Terms of Service and logo. The repo, Pages URL and app URL still use the old name for now.
 
 Brand source of truth: the Jogu brand book (claude.ai artifact) and `JOGU_BRAND_GUIDELINES.md` (v2, Dec 2026) in Drive. Google needs these to verify the OAuth consent screen for the bot's Google Calendar access (see [ryanhockstad/gamenight](https://github.com/ryanhockstad/gamenight) issues #2–#6).
 
