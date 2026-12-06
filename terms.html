@@ -1,3 +1,6 @@
+---
+# Front matter (even empty) makes Jekyll fill in {% %} tags; see _config.yml.
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -27,7 +30,7 @@
     <p>These terms cover your use of jogu app: the Discord bot, the website, and related services (the "Service"). By using the Service, you agree to these terms. If you don't agree, please don't use it.</p>
 
     <h2>1. The Service</h2>
-    <p>jogu app helps groups find a time to play and adds the confirmed time to the organizer's calendar. The Service is free and has no ads. We keep it free in part by creating aggregated, de-identified insights about how people play, as described in our <a href="privacy.html#insights">Privacy Policy</a>. We may change, add or remove features, or stop offering the Service, at any time.</p>
+    <p>jogu app helps groups find a time to play and emails everyone a calendar invite for the confirmed time. The Service is free and has no ads. We keep it free in part by creating aggregated, de-identified insights about how people play, as described in our <a href="privacy.html#insights">Privacy Policy</a>. We may change, add or remove features, or stop offering the Service, at any time.</p>
 
     <h2>2. Who can use it</h2>
     <p>You must be at least 13 years old, and old enough to use Discord and Google in your country. You're responsible for any account you connect to jogu app.</p>
@@ -50,8 +53,8 @@
     <p>You also give us permission to use what you enter on our website, together with information about how the Service is used, to create aggregated, de-identified data and insights. We own those aggregated insights and may use, share or sell them. They will never identify you, and they never include data we receive from Google or Discord. You can opt out as described in the Privacy Policy.</p>
     <p>Our <a href="privacy.html">Privacy Policy</a> explains how we handle your data, and it controls if it ever conflicts with these terms.</p>
 
-    <h2>6. Calendar events</h2>
-    <p>When an organizer confirms a time, jogu app creates an event on the organizer's Google Calendar and invites the players. Organizers are responsible for who they invite. Check event details before you rely on them.</p>
+    <h2>6. Calendar invites</h2>
+    <p>When an organizer confirms a time, jogu app emails each player who joined a calendar invite for it. Organizers are responsible for who they invite. Check event details before you rely on them.</p>
 
     <h2>7. No warranty</h2>
     <p>The Service is provided "as is" and "as available", without warranties of any kind. We don't promise it will be accurate, uninterrupted or error-free. For example, a suggested time may be wrong if a calendar was out of date.</p>
@@ -66,10 +69,10 @@
     <p>We may update these terms. If we do, we'll post the new version here and update the date. If you keep using the Service after a change, you accept the new terms.</p>
 
     <h2>11. Governing law</h2>
-    <p>These terms are governed by the laws of <span class="todo">[STATE — TODO]</span>, United States, not counting its conflict-of-law rules.</p>
+    <p>These terms are governed by the laws of the District of Columbia, United States, not counting its conflict-of-law rules.</p>
 
     <h2>12. Contact</h2>
-    <p>Questions about these terms: <span class="todo">[CONTACT EMAIL — TODO]</span></p>
+    <p>Questions about these terms: {% include contact-email.html %}</p>
   </main>
 
   <footer class="site-footer">
