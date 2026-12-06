@@ -1,24 +1,26 @@
-/* Brand tokens match gamenight/web/src/styles.css (GameNightly web app). */
+/* Jogu brand tokens (brand guidelines v2, Dec 2026). Shared by every page. */
 :root {
-  --night-top: #000000;
-  --night-bottom: #1800ad;
-  --purple: #8c52ff;
-  --orange: #ffac33;
-  --yellow: #ffcc4d;
-  --surface: #0c0540;
-  --surface-2: #150c5c;
-  --border: #2a1f85;
-  --text: #ffffff;
-  --muted: #b3a9e3;
-  --ink: #0c0055;
+  --basement: #0D0E10;   /* every background */
+  --panel: #17191D;      /* cards, sheets */
+  --gunmetal: #2A2E35;   /* hero panels */
+  --gunmetal-panel: linear-gradient(180deg, #2A2E35, #1A1C20); /* the only gradient */
+  --lime: #C8F03C;       /* Jogu, "in", "locked", primary buttons */
+  --blue: #2F6BFF;       /* links, "maybe", CRT edge */
+  --cherry: #E8384F;     /* "declined", decline buttons, CRT edge */
+  --chrome: #E6E9ED;     /* primary text */
+  --steel: #9AA0A9;      /* secondary text */
+  --soft: #B5BAC2;
+  --grey: #5C626C;
+  --line: #2A2E35;
+  --ground: #1C1E23;     /* Jogu's contact ellipse */
   --radius: 14px;
-  --font-display: "Archivo", "Arial Black", sans-serif;
-  --font-body: "Open Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   color-scheme: dark;
-  font-family: var(--font-body);
-  color: var(--text);
-  line-height: 1.6;
+  font-family: var(--font-sans);
+  color: var(--chrome);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -29,38 +31,124 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, var(--night-top) 0%, var(--night-bottom) 100%) fixed;
-  background-color: var(--night-top);
+  background: var(--basement);
 }
 
-a { color: var(--yellow); }
-a:hover { color: var(--orange); }
+/* Links: Cat5 Blue underline on Chrome text. Blue text alone is under 4.5:1 on Basement. */
+a { color: var(--chrome); text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--lime); text-decoration-color: var(--lime); }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
 
 .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 16px; }
 
-/* Header / footer */
-.site-header { padding: 18px 0; }
+/* Mono: times, counts, labels, system lines. Always caps. */
+.mono { font-family: var(--font-mono); font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ---------- Wordmark lockup ----------
+   Lowercase "jogu", Black 900, tracked -0.06em, with the CRT split (Cherry + Cat5 Blue,
+   screen blend, about ±3%) on the wordmark only. Jogu sits at the top right in Open. */
+.lockup { display: inline-flex; align-items: flex-start; gap: 0.04em; color: var(--chrome); text-decoration: none; line-height: 0.85; }
+.lockup:hover { color: var(--chrome); }
+.wordmark {
+  position: relative; isolation: isolate; display: inline-block;
+  font-family: var(--font-sans); font-weight: 900; letter-spacing: -0.06em; line-height: 0.85;
+  padding-right: 0.06em; /* room for the tracked last letter */
+}
+.wordmark::before, .wordmark::after {
+  content: attr(data-text); position: absolute; top: 0; z-index: -1; mix-blend-mode: screen; pointer-events: none;
+}
+.wordmark::before { left: 0.035em; color: var(--blue); }
+.wordmark::after { left: -0.03em; color: var(--cherry); }
+.lockup .jogu { width: 0.44em; height: 0.44em; margin-top: -0.06em; flex: none; }
+/* Below 24px Jogu drops the face and becomes a plain lime dot. */
+.lockup .jogu-dot { width: 0.44em; height: 0.44em; margin-top: -0.02em; border-radius: 50%; background: var(--lime); flex: none; }
+
+/* ---------- Jogu (drawn by jogu.js) ----------
+   Round at rest, squishy in motion. Squish is from the ground point (50% 94%),
+   max ±15%, and w × h stays constant so Jogu reads as one mass. */
+[data-jogu] { display: block; position: relative; }
+[data-jogu] > img { display: block; width: 100%; height: 100%; }
+.jogu-svg { display: block; width: 100%; height: 100%; overflow: visible; transition: opacity 0.16s; }
+.jogu-svg.jogu-fading { opacity: 0; }
+.jogu-body { transform-box: view-box; transform-origin: 100px 188px; }
+.jogu-body.m-breathe { animation: j-breathe 3.2s ease-in-out infinite; }
+.jogu-body.m-pop { animation: j-pop 1.8s ease-out 1; }
+.jogu-body.m-lock { animation: j-lock 0.52s cubic-bezier(.3, .7, .4, 1) 1; }
+.jogu-body.m-hop { animation: j-hop 2.2s cubic-bezier(.3, .7, .4, 1) 1; }
+.jogu-body.m-tilt { animation: j-tilt 2.4s ease-in-out 1; }
+.jogu-body.m-sag { animation: j-sag 4.4s ease-in-out 1; }
+.jogu-body.m-shake { animation: j-shake 2.6s ease-in-out 1; }
+[data-loop] .jogu-body.m-pop, [data-loop] .jogu-body.m-hop, [data-loop] .jogu-body.m-tilt,
+[data-loop] .jogu-body.m-sag, [data-loop] .jogu-body.m-shake { animation-iteration-count: infinite; }
+@keyframes j-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, .98); } }
+/* "Night locked": rest, anticipate (120 ms), pop with happy eyes (220 ms), land (320 ms), settle. 520 ms total. */
+@keyframes j-lock {
+  0% { transform: none; }
+  23% { transform: scale(1.15, .87); }
+  42% { transform: translateY(-22%) scale(.88, 1.14); }
+  62% { transform: scale(1.12, .89); }
+  100% { transform: none; }
+}
+@keyframes j-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 12% { transform: translateY(0) scale(1.15, .86); } 30% { transform: translateY(-24%) scale(.88, 1.14); } 45% { transform: translateY(-28%) scale(.97, 1.03); } 60% { transform: translateY(0) scale(1.14, .87); } 72% { transform: scale(.96, 1.04); } 84% { transform: scale(1, 1); } }
+@keyframes j-pop { 0%, 100% { transform: scale(1, 1); } 10% { transform: scale(1.15, .86); } 24% { transform: scale(.92, 1.09); } 38% { transform: scale(1.04, .97); } 50% { transform: scale(1, 1); } }
+@keyframes j-tilt { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(9deg) scale(.97, 1.03); } 36% { transform: rotate(-3deg); } 50% { transform: rotate(0); } }
+@keyframes j-sag { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.05, .95); } }
+@keyframes j-shake { 0%, 55%, 100% { transform: translateX(0) scale(1, 1); } 60% { transform: translateX(-5%) scale(1.06, .94); } 67% { transform: translateX(5%); } 74% { transform: translateX(-3%); } 81% { transform: translateX(0) scale(1, 1); } }
+@media (prefers-reduced-motion: reduce) { .jogu-body { animation: none !important; } }
+
+/* CRT split for the "Locked." moment (same treatment as the wordmark). */
+.crt { position: relative; isolation: isolate; display: inline-block; }
+.crt::before, .crt::after { content: attr(data-text); position: absolute; top: 0; z-index: -1; mix-blend-mode: screen; pointer-events: none; }
+.crt::before { left: 0.035em; color: var(--blue); }
+.crt::after { left: -0.03em; color: var(--cherry); }
+
+.nowrap { white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 12px 22px; border-radius: var(--radius);
+  font-family: var(--font-sans); font-weight: 800; font-size: 17px; line-height: 1.2;
+  text-decoration: none; border: 1px solid transparent;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn-primary { background: var(--lime); color: var(--basement); }
+.btn-primary:hover { background: var(--chrome); color: var(--basement); }
+.btn-secondary { background: var(--panel); color: var(--chrome); border-color: var(--line); }
+.btn-secondary:hover { border-color: var(--steel); color: var(--chrome); }
+
+/* ---------- Status dots: fill + ring + dash + hue, never hue alone ---------- */
+.dot { display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 50%; position: relative; }
+.dot-in { background: var(--lime); }
+.dot-maybe { border: 3px solid var(--blue); }
+.dot-none { background: var(--grey); }
+.dot-out { background: var(--cherry); }
+.dot-out::after { content: ""; position: absolute; left: 25%; right: 25%; top: 42%; height: 16%; min-height: 2px; border-radius: 2px; background: var(--basement); }
+
+/* ---------- Legal pages: header / footer ---------- */
+.site-header { padding: 20px 0; border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
-.brand img { width: 36px; height: 36px; }
-.brand span, h1, h2 { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; }
-.brand span { font-size: 20px; }
-nav { display: flex; gap: 18px; }
-nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
-nav a:hover, nav a[aria-current="page"] { color: var(--text); }
+.site-header .lockup { font-size: 36px; }
+nav { display: flex; gap: 4px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--steel); text-decoration: none; font-weight: 500; }
+nav a:hover, nav a[aria-current="page"] { color: var(--chrome); }
 
-main { flex: 1; padding-bottom: 48px; }
+main { flex: 1; padding-bottom: 56px; }
 
-.site-footer { border-top: 1px solid var(--border); padding: 20px 0 28px; color: var(--muted); font-size: 14px; }
+.site-footer { border-top: 1px solid var(--line); padding: 20px 0 28px; color: var(--steel); font-size: 14px; }
 .site-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.site-footer a { color: var(--muted); }
+.site-footer a { color: var(--steel); }
+.site-footer a:hover { color: var(--chrome); }
 
-h2 { font-size: 22px; margin: 0 0 14px; color: var(--yellow); }
-
-/* Legal pages */
-.doc h1 { font-size: clamp(28px, 6vw, 40px); margin: 28px 0 4px; }
-.doc .meta { color: var(--muted); margin: 0 0 24px; }
-.doc h2 { font-size: 19px; margin-top: 32px; }
+/* ---------- Legal pages: body ---------- */
+.doc { font-size: 17px; }
+.doc .kicker { margin: 48px 0 12px; font-size: 15px; letter-spacing: 0.1em; color: var(--lime); }
+.doc h1 { font-size: clamp(40px, 7vw, 56px); font-weight: 900; letter-spacing: -0.035em; line-height: 1; margin: 0 0 14px; }
+.doc .meta { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--steel); margin: 0 0 32px; font-size: 14px; }
+.doc h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 48px 0 12px; }
 .doc li { margin-bottom: 6px; }
-.callout { background: var(--surface-2); border-left: 4px solid var(--orange); border-radius: 8px; padding: 14px 16px; }
-.todo { background: var(--yellow); color: var(--ink); padding: 0 4px; border-radius: 4px; font-weight: 700; }
+.doc code { font-family: var(--font-mono); font-size: 0.92em; color: var(--soft); }
+.callout { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; }
+.callout p { margin: 0; }
+.todo { background: var(--lime); color: var(--basement); padding: 0 4px; border-radius: 4px; font-weight: 800; }
