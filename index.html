@@ -3,194 +3,222 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JOGU</title>
-  <meta name="description" content="JOGU finds a time when the whole squad is free, then gets in on everyone's calendar." />
+  <title>jogu app · Find a night everyone can play</title>
+  <meta name="description" content="jogu app is the fastest way for adult friend groups to find a night everyone can actually play. Calendar sync finds the overlap, and one tap locks it in." />
+  <meta name="theme-color" content="#0D0E10" />
+  <meta property="og:title" content="jogu app" />
+  <meta property="og:description" content="The fastest way for adult friend groups to find a night everyone can actually play." />
+  <meta property="og:image" content="assets/jogu_og_web_v1.png" />
+  <meta property="og:image:alt" content="The jogu wordmark with Jogu, a lime dot with eyes, and the line Server up, Thursday 21:00, 5 of 6 online." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/logo-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="home.css" />
 </head>
 <body class="home">
+  <a class="skip mono" href="#main">Skip to content</a>
   <header class="home-header">
     <div class="home-wrap">
-      <a class="home-brand" href="./" aria-label="JOGU home">
-        <img src="assets/logo.svg" alt="" />
-        <span>JOGU: <small class="brand-tagline">Joy of Grouping Up</small></span>
+      <a class="lockup" href="./" aria-label="jogu app home">
+        <span class="wordmark" data-text="jogu" aria-hidden="true">jogu</span><span class="jogu-dot" aria-hidden="true"></span>
       </a>
-      <a class="cta" href="https://gamenightly.aaglidd.workers.dev">
-        Plan a game night
-        <span class="cta-arrow" aria-hidden="true">↗</span>
-      </a>
+      <nav class="home-nav" aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://gamenightly.aaglidd.workers.dev" data-cue="hi" data-cue-for="hero-jogu">Group up</a>
     </div>
   </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-lines" aria-hidden="true"></div>
-      <div class="hero-glow" aria-hidden="true"></div>
-
-      <h1 id="hero-title" class="hero-title">Game <span>On.</span></h1>
-
-      <div class="phone-stage">
-        <div class="phone" role="img" aria-label="JOGU on a phone, showing the best times for a game night ranked by who's free">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <div class="app-top">
-              <span class="app-kicker">Game night</span>
-              <span class="app-avatars"><i></i><i></i><i></i><i></i><i></i></span>
-            </div>
-            <p class="app-title">Board game night</p>
-            <p class="app-sub">5 players · 3 hours</p>
-
-            <div class="app-heat">
-              <span style="--c:#8c52ff"></span><span style="--c:#c67fb0"></span><span style="--c:#ffcc4d"></span><span style="--c:#ffac33"></span><span style="--c:#8c52ff"></span><span style="--c:#ffbc40"></span><span style="--c:#ffcc4d"></span>
-              <span style="--c:#c67fb0"></span><span style="--c:#ffac33"></span><span style="--c:#ffcc4d"></span><span style="--c:#ffcc4d"></span><span style="--c:#c67fb0"></span><span style="--c:#8c52ff"></span><span style="--c:#ffac33"></span>
-            </div>
-
-            <p class="app-label">Best times</p>
-            <ul class="app-times">
-              <li class="best"><span><b>Fri</b> 7:00 PM</span><em>Everyone</em></li>
-              <li><span><b>Sat</b> 6:30 PM</span><em>4 of 5</em></li>
-              <li><span><b>Thu</b> 8:00 PM</span><em>3 of 5</em></li>
-            </ul>
-            <span class="app-btn">Lock it in</span>
+  <main id="main">
+    <!-- 00 · Cover: the primary lockup, live -->
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="home-wrap cover-grid">
+        <div class="cover-copy">
+          <h1 id="cover-title" class="sr-only">jogu app: take the hassle out of grouping up to game.</h1>
+          <div class="lockup lockup-xl" aria-hidden="true">
+            <span class="wordmark" data-text="jogu">jogu</span>
+            <div class="lockup-jogu" id="hero-jogu" data-jogu="open" data-track><img src="assets/jogu-open.svg" alt="" /></div>
+          </div>
+          <p class="cover-tag" aria-hidden="true">Take the hassle out of <span class="nowrap">grouping up to game.</span></p>
+          <div class="cover-actions">
+            <a class="btn btn-primary" href="https://gamenightly.aaglidd.workers.dev" data-cue="joined" data-cue-for="hero-jogu">Group up</a>
+            <a class="btn btn-secondary" href="#how" data-cue="looking" data-cue-for="hero-jogu">See how it works</a>
+          </div>
+          <div class="platforms">
+            <span class="platform-icons"><svg role="img" aria-label="Discord" viewBox="0 0 24 24" fill="currentColor"><title>Discord</title><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><svg role="img" aria-label="Web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><title>Web</title><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"/></svg></span>
+            <span>Works in Discord and on the web.</span>
           </div>
         </div>
-      </div>
 
-      <div class="hero-copy">
-        <p>JOGU finds a time when the whole squad is free, then gets in on everyone's calendar.</p>
-        <div class="hero-actions">
-          <a class="btn-pill btn-solid" href="https://gamenightly.aaglidd.workers.dev">Plan a game night</a>
-          <a class="btn-pill btn-ghost" href="#how">See how it works</a>
-        </div>
-        <p class="hero-note">Works in Discord and on the web.</p>
-        <div class="hero-platforms">
-          <svg role="img" aria-label="Discord" viewBox="0 0 24 24" fill="currentColor"><title>Discord</title><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-          <svg role="img" aria-label="Web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><title>Web</title><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"/></svg>
+        <!-- Live crew card: the voice table, played out -->
+        <div class="crew-wrap">
+          <div class="crew-card" id="crew" aria-labelledby="crew-title">
+            <div class="crew-top">
+              <span class="mono crew-kicker" data-kicker>This week</span>
+              <div class="crew-jogu" data-jogu="looking"><img src="assets/jogu-looking.svg" alt="Jogu, looking around" /></div>
+            </div>
+            <p class="crew-title" id="crew-title">Thursday night</p>
+            <p class="mono crew-time" data-time>Thu 21:00 PT · 3/6</p>
+            <ul class="crew-list">
+              <li data-p="You"><span class="dot dot-in"></span><span class="crew-name">You</span><em class="mono">In</em></li>
+              <li data-p="Ryan"><span class="dot dot-in"></span><span class="crew-name">Ryan</span><em class="mono">In</em></li>
+              <li data-p="Alex"><span class="dot dot-in"></span><span class="crew-name">Alex</span><em class="mono">In</em></li>
+              <li data-p="Jordan"><span class="dot dot-none"></span><span class="crew-name">Jordan</span><em class="mono">No reply</em></li>
+              <li data-p="Sam"><span class="dot dot-maybe"></span><span class="crew-name">Sam</span><em class="mono">Maybe</em></li>
+              <li data-p="Dev"><span class="dot dot-out"></span><span class="crew-name">Dev</span><em class="mono">Declined</em></li>
+            </ul>
+            <p class="crew-msg" data-msg aria-live="polite">Thursday 9pm. 3 of 6 can make it.</p>
+            <div class="crew-actions">
+              <button type="button" class="crew-btn crew-btn-lock" data-lock>Lock Thursday</button>
+              <button type="button" class="crew-btn crew-btn-cant" data-cant>Can’t</button>
+            </div>
+          </div>
+          <div class="crew-foot">
+            <span class="mono">Example crew · try the buttons</span>
+            <button type="button" class="btn-text mono" data-replay>Replay</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Horizontal scroll: core features -->
-    <section class="core" id="how" aria-labelledby="core-title">
-      <div class="home-wrap core-head">
-        <h2 id="core-title" class="core-title">How it <span>works</span></h2>
-        <p class="core-sub">Four steps from a group chat full of “I’m free Thursday?” to a game night on the calendar.</p>
+    <!-- Why -->
+    <section class="foundation home-wrap" aria-labelledby="why-title">
+      <h2 id="why-title" class="statement">
+        <span class="statement-line">Jobs, kids, time zones.</span>
+        <span class="statement-line statement-lime">Still time to game.<span class="statement-jogu" data-jogu="open" data-enter="joined" aria-hidden="true"></span></span>
+      </h2>
+      <div class="why-grid">
+        <div class="why" data-cue="sleepy">
+          <div class="why-top"><p class="mono why-label">No more threads</p><div class="why-jogu" data-jogu="open"></div></div>
+          <p>End the 40&#8209;message “when works?” thread for good.</p>
+        </div>
+        <div class="why" data-cue="checking">
+          <div class="why-top"><p class="mono why-label">Calendars do the work</p><div class="why-jogu" data-jogu="open"></div></div>
+          <p>Calendar sync finds the overlap, and one tap locks it in.</p>
+        </div>
+        <div class="why" data-cue="locked">
+          <div class="why-top"><p class="mono why-label">The night happens</p><div class="why-jogu" data-jogu="open"></div></div>
+          <p>It’s handled. Server’s up, seats are claimed.</p>
+        </div>
       </div>
+      <p class="why-note">jogu app is scheduling, not social discovery. It’s built for crews who already know who they want to play with.</p>
+    </section>
 
+    <!-- How it works (pinned scroll on desktop) -->
+    <section class="core" id="how" aria-labelledby="core-title">
       <div class="core-pin">
         <div class="home-wrap core-stage">
           <div class="core-phone" aria-hidden="true">
-            <div class="phone phone-sm">
+            <div class="phone">
               <div class="phone-notch"></div>
               <div class="phone-screen core-screens">
-                <!-- 1: start -->
                 <div class="core-screen" data-i="0">
-                  <span class="app-kicker">New game night</span>
-                  <p class="app-title">Find a time to <span class="accent">play</span></p>
+                  <div class="screen-head"><span class="mono screen-kicker">New game night</span><div class="screen-jogu" data-jogu="hi"></div></div>
+                  <p class="screen-title">Find a night</p>
                   <span class="mini-field">Board game night</span>
                   <div class="screen-row"><span class="mini-field">Game · optional</span><span class="mini-field">3 hours</span></div>
-                  <span class="mini-field">5 players</span>
-                  <p class="app-label">What dates might work?</p>
+                  <span class="mini-field">6 players</span>
+                  <span class="mono screen-label">Dates that might work</span>
                   <div class="screen-dates"><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i></div>
-                  <span class="app-btn">Create game night</span>
+                  <span class="crew-btn crew-btn-lock screen-btn">Create game night</span>
                 </div>
-                <!-- 2: overlap -->
                 <div class="core-screen" data-i="1">
-                  <span class="app-kicker">Your availability</span>
-                  <p class="app-title">When are you free?</p>
-                  <span class="screen-linked">✓ Google Calendar linked</span>
-                  <div class="mini-grid screen-grid">
+                  <div class="screen-head"><span class="mono screen-kicker">Your availability</span><div class="screen-jogu" data-jogu="checking"></div></div>
+                  <p class="screen-title">When are you free?</p>
+                  <span class="screen-linked"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Google Calendar linked</span>
+                  <div class="mini-grid">
                     <span class="on"></span><span class="on"></span><span></span><span class="on"></span><span></span>
                     <span></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span>
                     <span></span><span></span><span class="on"></span><span class="on"></span><span class="on"></span>
                     <span class="on"></span><span></span><span class="on"></span><span></span><span class="on"></span>
                     <span class="on"></span><span class="on"></span><span></span><span></span><span class="on"></span>
                   </div>
-                  <p class="app-sub">Busy blocks come from your calendar. Tap to change any time.</p>
+                  <p class="screen-sub">Jogu is checking calendars. Tap any time to change it.</p>
                 </div>
-                <!-- 3: best times -->
                 <div class="core-screen" data-i="2">
-                  <span class="app-kicker">Board game night</span>
-                  <p class="app-title">Best times</p>
-                  <div class="app-heat">
-                    <span style="--c:#8c52ff"></span><span style="--c:#c67fb0"></span><span style="--c:#ffcc4d"></span><span style="--c:#ffac33"></span><span style="--c:#8c52ff"></span><span style="--c:#ffbc40"></span><span style="--c:#ffcc4d"></span>
+                  <div class="screen-head"><span class="mono screen-kicker">Board game night</span><div class="screen-jogu" data-jogu="looking"></div></div>
+                  <p class="screen-title">Best times</p>
+                  <div class="heat">
+                    <span style="--a:.25"></span><span style="--a:.5"></span><span style="--a:.75"></span><span style="--a:1"></span><span style="--a:.25"></span><span style="--a:.75"></span><span style="--a:.5"></span>
                   </div>
-                  <ul class="app-times">
-                    <li class="best"><span><b>Fri</b> 7:00 PM</span><em>Everyone</em></li>
-                    <li><span><b>Sat</b> 6:30 PM</span><em>4 of 5</em></li>
-                    <li><span><b>Thu</b> 8:00 PM</span><em>3 of 5</em></li>
-                    <li><span><b>Sun</b> 2:00 PM</span><em>3 of 5</em></li>
+                  <ul class="times">
+                    <li class="best"><span class="mono">Fri 19:00</span><em class="mono">6/6</em></li>
+                    <li><span class="mono">Sat 18:30</span><em class="mono">5/6</em></li>
+                    <li><span class="mono">Thu 20:00</span><em class="mono">4/6</em></li>
+                    <li><span class="mono">Sun 14:00</span><em class="mono">4/6</em></li>
                   </ul>
                 </div>
-                <!-- 4: lock it in -->
                 <div class="core-screen" data-i="3">
-                  <span class="app-kicker">Confirmed</span>
-                  <p class="app-title">Game night is <span class="accent">on</span></p>
+                  <div class="screen-locked-jogu" data-jogu="locked" data-ground id="lock-jogu"></div>
+                  <p class="screen-title screen-locked"><span class="crt" data-text="Locked.">Locked.</span></p>
+                  <p class="screen-sub">Server’s up Friday at 7. Calendars updated.</p>
                   <div class="mini-invite">
-                    <span class="invite-day"><small>Fri</small>14</span>
-                    <span class="invite-body"><b>Board game night</b>7:00 PM · 3 hours</span>
+                    <span class="invite-day"><small class="mono">Fri</small>14</span>
+                    <span class="invite-body"><b>Board game night</b><span class="mono">19:00–22:00</span></span>
                   </div>
                   <ul class="screen-guests">
-                    <li><i style="--c:#8c52ff"></i>Organizer<em>Going</em></li>
-                    <li><i style="--c:#ffac33"></i>Player 2<em>Invited</em></li>
-                    <li><i style="--c:#ffcc4d"></i>Player 3<em>Invited</em></li>
-                    <li><i style="--c:#c67fb0"></i>Player 4<em>Invited</em></li>
+                    <li><span class="dot dot-in"></span>Organizer<em class="mono">In</em></li>
+                    <li><span class="dot dot-in"></span>Ryan<em class="mono">Invited</em></li>
+                    <li><span class="dot dot-in"></span>Alex<em class="mono">Invited</em></li>
                   </ul>
-                  <span class="app-btn">✓ Added to Google Calendar</span>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="core-cards">
+            <div class="core-head">
+              <p class="mono kicker">How it works</p>
+              <h2 id="core-title" class="section-title">Four steps from “Thursday?” to a night on the calendar.</h2>
+            </div>
             <div class="core-progress" aria-hidden="true"><span></span></div>
             <ol class="core-track">
               <li class="core-card">
-                <span class="core-num">01</span>
+                <span class="mono core-num">Step 1 / Start</span>
                 <h3>Start a game night</h3>
-                <p>Run <code>/gamenight</code> in your Discord server, or create one on the web. Either way, your group gets one place to answer.</p>
+                <p>Run <code>/gamenight</code> in your Discord server, or start one on the web. Your crew gets one place to answer.</p>
                 <ul>
-                  <li>Name it, pick the game and how long you'll play</li>
+                  <li>Name it, pick the game and how long you’ll play</li>
                   <li>Choose the dates and times that might work</li>
-                  <li>Invite your players with one link</li>
+                  <li>Invite the crew with one link</li>
                 </ul>
               </li>
               <li class="core-card">
-                <span class="core-num">02</span>
+                <span class="mono core-num">Step 2 / Overlap</span>
                 <h3>Find the overlap</h3>
-                <p>Players link Google Calendar or mark their availability by hand. Nobody has to compare screenshots of their week.</p>
+                <p>Calendar sync does the comparing. Nobody sends screenshots of their week.</p>
                 <ul>
                   <li>Linking Google Calendar is optional</li>
-                  <li>We only see free and busy blocks, never your events</li>
+                  <li>jogu app only sees free and busy blocks, never your events</li>
                   <li>Rather not link? Tap the times that work for you</li>
                 </ul>
               </li>
               <li class="core-card">
-                <span class="core-num">03</span>
+                <span class="mono core-num">Step 3 / Rank</span>
                 <h3>See the best times</h3>
-                <p>JOGU ranks every time by how many people are free, so the best night is right at the top.</p>
+                <p>Jogu ranks every time by how many of the crew can make it, so the best night is right at the top.</p>
                 <ul>
-                  <li>The heat map runs from purple (just you) to gold (everyone)</li>
+                  <li>Brighter lime means more of the crew is free</li>
                   <li>Times with the most players rise to the top</li>
-                  <li>See who's free or busy at each time</li>
+                  <li>See who’s free or busy at each time</li>
                 </ul>
               </li>
               <li class="core-card">
-                <span class="core-num">04</span>
+                <span class="mono core-num">Step 4 / Lock</span>
                 <h3>Lock it in</h3>
-                <p>The organizer picks a time, and JOGU adds the event to their Google Calendar and invites the players.</p>
+                <p>The organizer picks a time. Jogu adds it to their Google Calendar and invites the crew.</p>
                 <ul>
-                  <li>One event on the organizer's calendar</li>
-                  <li>Players get a calendar invite</li>
-                  <li>Then all that's left is to play</li>
+                  <li>One event on the organizer’s calendar</li>
+                  <li>Everyone gets an invite with a clear end time</li>
+                  <li>Then all that’s left is to play</li>
                 </ul>
                 <div class="core-actions">
-                  <a class="btn-pill btn-solid" href="https://gamenightly.aaglidd.workers.dev">Plan a game night</a>
+                  <a class="btn btn-primary" href="https://gamenightly.aaglidd.workers.dev" data-cue="joined" data-cue-for="lock-jogu">Group up</a>
                 </div>
               </li>
             </ol>
@@ -201,89 +229,75 @@
 
     <!-- Product cards -->
     <section class="features home-wrap" id="features" aria-labelledby="features-title">
-      <h2 id="features-title" class="features-title">From <span>“when’s good?”</span> to on the calendar</h2>
-      <p class="features-sub">Everything your group needs to stop scheduling and start playing.</p>
+      <h2 id="features-title" class="features-title">From <span>“when’s good?”</span> to locked.</h2>
+      <p class="features-sub">Everything your crew needs to stop scheduling and start playing.</p>
 
       <div class="product-grid">
-        <article class="product">
-          <div class="product-art art-start" aria-hidden="true">
-            <div class="chat">
+        <article class="product" data-cue="hi">
+          <div class="product-art" aria-hidden="true">
+            <div class="product-jogu" data-jogu="open" data-enter="hi"></div>
+            <div class="art-start">
               <p class="chat-cmd">/gamenight</p>
-              <span class="art-or">or</span>
-              <span class="mini-link">Create in your browser</span>
+              <span class="art-or mono">or</span>
+              <span class="art-link">Create in your browser</span>
             </div>
           </div>
           <h3>Start however</h3>
-          <p>Create a browser instance or run <code>/gamenight</code> in your server.</p>
+          <p>Run <code>/gamenight</code> in your server, or start one in the browser.</p>
         </article>
 
-        <article class="product">
-          <div class="product-art art-cal" aria-hidden="true">
+        <article class="product" data-cue="checking">
+          <div class="product-art" aria-hidden="true">
+            <div class="product-jogu" data-jogu="open" data-enter="looking"></div>
             <div class="mini-cal">
               <span></span><span class="busy"></span><span></span><span></span><span class="busy"></span>
               <span class="busy"></span><span></span><span></span><span class="busy"></span><span></span>
               <span></span><span></span><span class="busy"></span><span></span><span></span>
             </div>
-            <span class="art-tag">Calendar or by hand</span>
+            <span class="art-tag mono">Calendar or by hand</span>
           </div>
           <h3>Set your availability</h3>
-          <p>Link your calendar or mark by hand.</p>
+          <p>Link your calendar or mark your times by hand.</p>
         </article>
 
-        <article class="product">
-          <div class="product-art art-rank" aria-hidden="true">
+        <article class="product" data-cue="locked">
+          <div class="product-art" aria-hidden="true">
+            <div class="product-jogu" data-jogu="open" data-enter="joined"></div>
             <ul class="mini-rank">
-              <li><span style="--w:100%;--c:#ffcc4d"></span><b>5</b></li>
-              <li><span style="--w:80%;--c:#ffac33"></span><b>4</b></li>
-              <li><span style="--w:60%;--c:#c67fb0"></span><b>3</b></li>
+              <li><span style="--w:100%;--a:1"></span><b class="mono">6/6</b></li>
+              <li><span style="--w:82%;--a:.7"></span><b class="mono">5/6</b></li>
+              <li><span style="--w:64%;--a:.45"></span><b class="mono">4/6</b></li>
               <li class="rank-lock">Lock it in</li>
             </ul>
           </div>
           <h3>Lock in the best time</h3>
-          <p>JOGU ranks the best times for you to lock in.</p>
+          <p>Jogu ranks the best times. You lock one in.</p>
         </article>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="closer home-wrap" aria-labelledby="closer-title">
+      <div class="closer-card">
+        <div class="closer-jogu" id="closer-jogu" data-jogu="nudge" data-ground data-loop><img src="assets/jogu-open.svg" alt="Jogu, nudging you" /></div>
+        <div class="closer-copy">
+          <h2 id="closer-title">It’s dangerous to go alone, group&nbsp;up.</h2>
+          <p>Add your crew and Jogu will find a night. Free, no ads, in Discord or on the web.</p>
+        </div>
+        <a class="btn btn-primary" href="https://gamenightly.aaglidd.workers.dev" data-cue="joined" data-cue-for="closer-jogu">Group up</a>
       </div>
     </section>
   </main>
 
   <footer class="home-footer">
     <div class="home-wrap">
-      <span>© 2026 JOGU</span>
-      <span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></span>
+      <a class="lockup footer-lockup" href="./" aria-label="jogu app home"><span class="wordmark" data-text="jogu" aria-hidden="true">jogu</span><span class="jogu-dot" aria-hidden="true"></span></a>
+      <span class="mono footer-gg">GG · © 2026 jogu app</span>
+      <span class="footer-links"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></span>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
-      var hero = document.querySelector(".hero");
-      var core = document.querySelector(".core-pin");
-      var screens = document.querySelectorAll(".core-screen");
-      var cards = document.querySelectorAll(".core-card");
-      var pinned = window.matchMedia("(min-width: 900px)");
-      var ticking = false;
-
-      function update() {
-        ticking = false;
-        // Hero: the phone starts over the headline and drops back as you scroll.
-        hero.style.setProperty("--p", clamp(window.scrollY / (hero.offsetHeight * 0.5)).toFixed(3));
-
-        // Core features: scrolling down slides the cards sideways and swaps the phone screen.
-        if (!pinned.matches) return;
-        var r = core.getBoundingClientRect();
-        var cp = clamp(-r.top / (core.offsetHeight - window.innerHeight));
-        core.style.setProperty("--cp", cp.toFixed(4));
-        var active = Math.round(cp * (cards.length - 1));
-        cards.forEach(function (c, i) { c.classList.toggle("is-active", i === active); });
-        screens.forEach(function (s, i) { s.classList.toggle("is-past", i < active); s.classList.toggle("is-active", i === active); });
-      }
-      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll);
-      document.documentElement.classList.add("js-motion");
-      update();
-    })();
-  </script>
+  <script src="jogu.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>
