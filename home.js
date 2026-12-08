@@ -1,4 +1,4 @@
-/* Homepage behavior: the live crew card, Jogu reactions (data-enter, data-cue) and the pinned "How it works" stage. */
+/* Homepage behavior: the live crew card, the cover entrance, the hero Jogu (pointer tracking, excited over "Add to Discord") and the pinned "How it works" stage. */
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -98,47 +98,59 @@
     }
   }
 
-  /* ---------- Jogu reacts to the page ----------
-     data-enter="mood" on a Jogu: plays that mood the first time it scrolls into view.
-     data-cue="mood" on a card or button: Jogu takes that mood on hover or focus, then
-     goes back. data-cue-for names the Jogu by id; without it, the Jogu inside is used. */
-  function joguOf(el) { return el && el.jogu; }
-  function baseMood(host) { return host.getAttribute("data-jogu") || "open"; }
-
-  var enterers = document.querySelectorAll("[data-enter]");
-  if (enterers.length && "IntersectionObserver" in window) {
-    var eo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        eo.unobserve(en.target);
-        var host = en.target;
-        setTimeout(function () { if (joguOf(host)) host.jogu.setMood(host.getAttribute("data-enter")); }, 250);
-      });
-    }, { threshold: 0.8 });
-    enterers.forEach(function (n) { eo.observe(n); });
+  /* ---------- Cover entrance: CRT power-on, then Jogu comes online ----------
+     The <head> script adds .intro-wait (skipped with reduce motion). Once the fonts are in,
+     .intro-play runs the CSS sequence in home.css; Jogu lands at about 2.1 s. */
+  var root = document.documentElement;
+  var hero = document.getElementById("hero-jogu");
+  var excited = false;
+  if (root.classList.contains("intro-wait")) {
+    var started = false;
+    var go = function () {
+      if (started) return;
+      started = true;
+      root.classList.remove("intro-wait");
+      root.classList.add("intro-play");
+      // Jogu blinks awake and does a happy pop as it lands.
+      setTimeout(function () {
+        if (!hero || !hero.jogu || excited) return;
+        hero.jogu.blinkUntil = performance.now() + 140;
+        hero.jogu.setMood("joined");
+      }, 1900);
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    setTimeout(go, 1200);
   }
 
-  document.querySelectorAll("[data-cue]").forEach(function (el) {
-    var id = el.getAttribute("data-cue-for");
-    var host = id ? document.getElementById(id) : el.querySelector("[data-jogu]");
+  /* ---------- Excited Jogu ----------
+     The hero Jogu's eyes follow the pointer (data-track in jogu.js). Over an "Add to Discord"
+     button (data-excite) a Jogu gets excited: happy eyes, hopping until the pointer leaves.
+     data-excite="closer-jogu" names which Jogu; empty means the hero one. Afterwards the Jogu
+     goes back to its own mood (data-jogu) and its own looping. */
+  document.querySelectorAll("[data-excite]").forEach(function (btn) {
+    var host = document.getElementById(btn.getAttribute("data-excite") || "hero-jogu");
     if (!host) return;
-    var mood = el.getAttribute("data-cue");
-    var on = function () { if (joguOf(host)) host.jogu.setMood(mood); };
-    var off = function () {
-      if (!joguOf(host)) return;
-      // A Jogu that already reacted on entering keeps that look; others go back to their base.
-      host.jogu.setMood(host.hasAttribute("data-enter") ? host.getAttribute("data-enter") : baseMood(host));
+    var restMood = host.getAttribute("data-jogu") || "open";
+    var restLoop = host.hasAttribute("data-loop");
+    var excite = function (on) {
+      if (!host.jogu) return;
+      if (host === hero) excited = on;
+      var loop = on || restLoop;
+      host.jogu.loop = loop;
+      host.toggleAttribute("data-loop", loop);
+      host.jogu.setMood(on ? "locked" : restMood);
     };
-    el.addEventListener("pointerenter", on);
-    el.addEventListener("pointerleave", off);
-    el.addEventListener("focusin", on);
-    el.addEventListener("focusout", off);
+    btn.addEventListener("pointerenter", function () { excite(true); });
+    btn.addEventListener("pointerleave", function () { excite(false); });
+    btn.addEventListener("focusin", function () { excite(true); });
+    btn.addEventListener("focusout", function () { excite(false); });
   });
 
   /* ---------- How it works: pinned stage on desktop ---------- */
   if (reduce.matches) return;
   var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
   var core = document.querySelector(".core-pin");
+  if (!core || core.closest("[hidden]")) return;
   var header = document.querySelector(".home-header");
   var screens = document.querySelectorAll(".core-screen");
   var cards = document.querySelectorAll(".core-card");
