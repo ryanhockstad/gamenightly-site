@@ -169,8 +169,8 @@
 /* ---------- why ---------- */
 .foundation { padding-top: 96px; padding-bottom: 96px; border-top: 1px solid var(--line); }
 /* Line one never wraps, so it is sized to the column: about 12.6em wide. */
-.statement { margin: 0; font-size: clamp(36px, 6.4vw, 80px); font-weight: 900; letter-spacing: -0.045em; line-height: 1; }
-.statement-line { display: block; }
+.statement { margin: 0; font-size: min(64px, calc((100vw - 32px) / 15.6)); /* longest line is ~14.8em wide; this keeps it inside the 16px gutters */ font-weight: 900; letter-spacing: -0.045em; line-height: 1; }
+.statement-line { display: block; white-space: nowrap; } /* always three lines; the size scales so the longest fits */
 .statement-lime { color: var(--lime); }
 .why-grid { list-style: none; margin: 56px 0 0; padding: 0; display: grid; gap: 16px; }
 @media (min-width: 760px) { .why-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
