@@ -37,6 +37,8 @@ Live: https://jogugameapp.com (GitHub Pages with a custom domain; the old `ryanh
 - `assets/logo.svg`: the master app icon (Jogu, Open, on Basement). `favicon.svg` is a copy. `logo-120.png` (Google consent screen) and `logo-512.png` (Discord app icon / social / apple-touch-icon) are exported from it.
 - `assets/jogu-*.svg`: static Jogu fallbacks shown before `jogu.js` runs. `assets/jogu_og_web_v1.png`: the social share card (named per the brand book's `jogu_asset_surface_v#` rule). Jogu geometry is copied from the brand book; final vectors are due from an illustrator.
 
+**Cache busting:** every page loads its CSS and JS with `?v=YYYYMMDD` (for example `home.css?v=20261208`). GitHub Pages lets browsers cache files for 10 minutes, so after changing a CSS or JS file, bump that number in `index.html`, `privacy.html` and `terms.html`, or visitors can get the new page with the old styles.
+
 ## Brand rules worth remembering
 
 - The wordmark is always lowercase `jogu`. Under 24px Jogu drops the face and becomes a plain lime dot (that's why the header uses `.jogu-dot`).
