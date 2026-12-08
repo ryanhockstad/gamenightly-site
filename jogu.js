@@ -141,14 +141,20 @@
   };
 
   Jogu.prototype.setMotion = function (motion) {
-    var b = this.body;
-    b.classList.remove("m-pop", "m-lock", "m-hop", "m-tilt", "m-sag", "m-shake", "m-breathe");
+    var b = this.body, all = ["m-pop", "m-lock", "m-hop", "m-tilt", "m-sag", "m-shake", "m-breathe"];
+    var id = this.motionId = (this.motionId || 0) + 1; // a quick mood change cancels any motion still queued
+    all.forEach(function (c) { b.classList.remove(c); });
     if (reduce.matches) return;
     if (!motion) { b.classList.add("m-breathe"); return; }
     if (motion === "lock" && this.loop) motion = "hop";
+    var self = this;
     // Restart the animation even if the same class is applied again.
     requestAnimationFrame(function () {
-      requestAnimationFrame(function () { b.classList.add("m-" + motion); });
+      requestAnimationFrame(function () {
+        if (self.motionId !== id) return;
+        all.forEach(function (c) { b.classList.remove(c); });
+        b.classList.add("m-" + motion);
+      });
     });
   };
 

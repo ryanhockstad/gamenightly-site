@@ -111,6 +111,7 @@ a:hover { color: var(--lime); text-decoration-color: var(--lime); }
   min-height: 48px; padding: 12px 22px; border-radius: var(--radius);
   font-family: var(--font-sans); font-weight: 800; font-size: 17px; line-height: 1.2;
   text-decoration: none; border: 1px solid transparent;
+  cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 .btn-primary { background: var(--lime); color: var(--basement); }
